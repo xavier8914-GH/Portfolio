@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me — Section Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141414;
+    --paper:#ffffff;
+    --muted:#6b6b6b;
+    --line:#e6e6e6;
+    --accent:#1e3a8a;
+    --accent-dark:#14275c;
+    --tint:#f7f7f7;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Inter', system-ui, sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    background-color: lightgray;
+    font-size: 60px;
+    background-image: url(img.back.jpg);
+  }
+
+  .sticky{
+    position: sticky;
+    top: 0%;
+    z-index: 200;
+    margin-left: 52%;
+  }
+
+  .sticky li{
+    background-color: black;
+    text-decoration: none;
+    list-style-type: none;
+    display: inline;
+    font-size: 22px;
+    gap: 18px;
+    border-radius: 30px;
+    padding: 8px;
+  }
+
+  .sticky a{
+    text-decoration: none;
+    color: white;
+  }
+
+  .stripe{
+    height:4px;
+    background:repeating-linear-gradient(-45deg, var(--ink) 0 10px, var(--accent) 10px 20px);
+  }
+
+  #about{
+    padding:90px 6vw 100px;
+    max-width:960px;
+    margin:0 auto;
+  }
+
+  /* ============ HEADER: photo + name ============ */
+  .about-header{
+    display:flex;
+    align-items:center;
+    gap:32px;
+    margin-bottom:56px;
+  }
+  .about-photo{ flex-shrink:0; }
+
+  /* the ring is now the outer circle itself — padding creates a fixed
+     gap before the photo starts, so they can never overlap */
+  .about-photo .ring-wrap{
+    width:152px;
+    height:152px;
+    border-radius:50%;
+    border:2px solid var(--accent);
+    padding:6px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .about-photo .frame{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    background:var(--tint);
+    border:1px dashed #cfcfcf;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#9c9c9c;
+    font-size:11px;
+    text-align:center;
+    padding:8px;
+  }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    font-size:13px;
+    color:var(--accent);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:24px;
+    height:2px;
+    background:var(--accent);
+  }
+  #about h2{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    font-size:clamp(28px, 3.5vw, 42px);
+    line-height:1.1;
+    margin:0 0 10px;
+  }
+  .about-intro p{
+    color:#4a4a4a;
+    font-size:15px;
+    max-width:48ch;
+    margin:0;
+  }
+
+  /* ============ FACT CARDS ============ */
+  .about-cards{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:18px;
+  }
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-top:3px solid var(--line);
+    border-radius:30px;
+    padding:20px 24px;
+    transition:border-top-color .15s ease, transform .15s ease, box-shadow .15s ease;
+    height: 280px;
+    width: 560px;
+  }
+  .card:hover{
+    border-top-color:var(--accent);
+    transform:translateY(-3px);
+    box-shadow:0 10px 24px rgba(0,0,0,0.06);
+  }
+  .card .icon{
+    font-size:22px;
+    display:block;
+    margin-bottom:12px;
+  }
+  .card .card-label{
+    display:block;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .card .card-value{
+    display:block;
+    font-size:16px;
+    font-weight:500;
+  }
+  .card .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:4px;
+  }
+  .card .tags span{
+    font-size:12px;
+    padding:5px 12px;
+    border:1px solid var(--line);
+    border-radius:100px;
+    color:#3d3d3d;
+  }
+  .card.add-more{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    border-style:dashed;
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  #c1{
+    background-image: url(img.efp.jpeg);
+    background-repeat: no-repeat;
+    font-size: 30px;
+  }
+
+  #c2{
+    background-image: url(img.minecraft2.jpg);
+    font-size: 30px;
+  }
+
+  #c3{
+    background-image: url(img.football.jpg);
+    font-size: 30px;
+  }
+
+  #c4{
+    background-image: url(img.mail.jpg);
+    font-size: 30px;
+  }
+
+  #c5{
+    background-image: url(img.coding3a.jpg);
+    font-size: 30px;
+  }
+
+  .bubble:hover{
+    border-top-color:var(--accent);
+    transform:translateY(-3px);
+    box-shadow:0 10px 24px rgba(0,0,0,0.06);
+  }
+
+  #footer{
+    background-color: #141414;
+    margin-bottom: 0%;
+    color: white;
+    text-align: center;
+    font-size: 20px;
+    padding: 60px;
+  }
+
+  @media (max-width:768px){
+    .about-header{ flex-direction:column; text-align:center; }
+    .about-intro p{ margin:0 auto; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="stripe"></div>
+
+  <nav class="sticky">
+   <ul>
+      <li class="nav-item"><a class="nav-link" href="#about">About me</a></li>
+      <li class="nav-item"><a class="nav-link" href="#c1">Favorite Food</a></li>
+      <li class="nav-item"><a class="nav-link" href="#c2">Game I Play</a></li>
+      <li class="nav-item"><a class="nav-link" href="#c3">Hobbies</a></li>
+      <li class="nav-item"><a class="nav-link" href="#c4">Contact</a></li>
+      <li class="nav-item"><a class="nav-link" href="#c5">Skills</a></li>
+  </ul>
+</nav>
+
+
+
+<!-- ============ ABOUT SECTION — type your own info where marked ============ -->
+<section id="about">
+
+  <div #id="about_me" class="about-header">
+    <div class="about-photo">
+      <div class="ring-wrap">
+        <!-- EDIT: replace this whole .frame div with:-->
+
+        <img src="img_me2.jpg" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">
+      </div>
+    </div>
+    <div class="about-intro">
+      <span class="eyebrow" style="font-size: 26px;">About Me</span>
+      <h2>XAVIER CHOW</h2>
+      <p style="font-size: 16px;">Hi, I'm Xavier. This is my portfolio.</p>
+    </div>
+  </div>
+
+  <div class="about-cards">
+
+    <div class="bac">
+    <div id="c1" class="card">
+      <span class="icon">🍜</span>
+      <span class="card-label" style="color: black; font-size: 20px;">Favorite Food</span>
+      <span class="card-value">
+        <ul>
+          <li style="font-size: 20px;">Cheese Cake</li>
+          <li style="font-size: 20px;">Spagheti (whitecream)</li>
+        </ul>
+      </span>
+    </div>
+    </div>
+
+    <div id="c2" class="card">
+      <span class="icon">🎮</span>
+      <span class="card-label" style="color: white; font-size: 20px;">Game I Play</span>
+      <span class="card-value" style="color: white;">
+        <ul>
+          <li style="font-size: 20px;">Minecraft + Advanced Construction</li>
+          <li style="font-size: 20px;">Delta Force</li>
+          <li style="font-size: 20px;">Block Master</li>
+        </ul>
+      </span>
+    </div>
+
+    <div id="c3" class="card">
+      <span class="icon">💪</span>
+      <span class="card-label" style="color: black; font-size: 20px;">My Hobbies</span>
+      <span class="card-value">
+        <ul>
+        <li style="font-size: 20px;">Badminton</li>
+        <li style="font-size: 20px;">Football</li>
+        <li style="font-size: 20px;">Swimming</li>
+      </ul>
+      </span>
+    </div>
+
+    <div id="c4" class="card">
+      <span class="icon">📱</span>
+      <span class="card-label" style="color: black; font-size: 20px;">Contact</span>
+      <span class="card-value">
+     <p style="color: black; font-size: 20px;">Email: <strong>xavierchow080914@gmail.com</strong></p>
+     <a class="link" style="color: blue; background-color: 2px; font-size: 20px;" href="https://www.linkedin.com/in/xavier" target="_blank"><strong>LinkedIn</strong></a> |
+     <a class="link" style="color: lightcoral; background-color: 2px; font-size: 20px;" href="https://www.instagram.com/xavier_8914" target="_blank"><strong>Instagram</strong></a>
+      </span>
+    </div>
+
+    <div id="c5" class="card">
+      <span class="icon">💻</span>
+      <span class="card-label" style="color: black; font-size: 20px;">Skills</span>
+      <div class="tags">
+        <span class="bubble" style="color: black; font-size: 20px;">HTML</span>
+        <span class="bubble" style="color: black; font-size: 20px;">CSS</span>
+        <span class="bubble" style="color: black; font-size: 20px;">+ more</span>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<footer>
+  <p id="footer"><i>@Xavier-2026</i></p>
+</footer>
+
+</body>
+</html>

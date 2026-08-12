@@ -1,0 +1,102 @@
+body{
+    background:#f5f5f5;
+}
+
+/* Header */
+.navbar{
+    position: sticky;
+    top: 0%;
+    z-index: 2;
+}
+
+/* Button */
+.btn{
+    background-color: lightsalmon;
+}
+
+/* Hero Section */
+.hero{
+    background:#0d6efd;
+    color:white;
+    padding:100px 20px;
+}
+
+.hero h1{
+    font-size:50px;
+    font-weight:bold;
+}
+
+/* Phone Cards */
+.card img{
+    height:250px;
+    object-fit:cover;
+    border-radius: 30px 30px 0px 0px;
+}
+
+.card{
+    transition:0.3s;
+    border-radius: 30px;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    background-color: lightgray;
+}
+
+/* Button */
+.btn{
+    background-color: rgb(220, 220, 30);
+    border-radius: 50px;
+}
+
+/* Phone Detail Sections */
+.d-s{
+    background-color: #0d6efd;
+    color: white;
+    width: 100%;
+    height: 55px;
+    padding: 8px;
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.phone-section{
+    background:white;
+    margin-top:40px;
+    margin-bottom:40px;
+    padding:40px;
+    border-radius:30px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.find{
+    height: 140px;
+    background-color: #0d6efd;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* About Us */
+.about{
+    background-color: lightgray;
+    margin-bottom: 0px;
+}
+
+/* About Us-P */
+.about-p{
+    margin-bottom: 0px;
+}
+
+/* Footer */
+footer{
+    margin-top:0px;
+    height: 140px;
+}
+
+ @media (max-width:768px){
+    .about-header{ flex-direction:column; text-align:center; }
+    .about-intro p{ margin:0 auto; }
+  }
